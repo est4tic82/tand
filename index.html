@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samtal till Tjänstetandläkarna</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#e3e3e6; --accent:#0b5cad; --bg:#fafaf8; --card:#ffffff; --warn:#8a4b00; --warnbg:#fff6e5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:20px 16px 60px; }
+  h1 { font-size:1.45rem; line-height:1.25; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:.95rem; margin:0 0 14px; }
+  .phone { display:block; text-align:center; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; font-size:1.25rem; padding:14px; border-radius:12px; margin:0 0 18px; }
+  .toggle { display:flex; gap:8px; margin:0 0 18px; }
+  .toggle button { flex:1; font:inherit; font-size:.95rem; padding:10px; border:1px solid var(--line); background:var(--card); border-radius:10px; color:var(--ink); }
+  .toggle button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); font-weight:600; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin:0 0 14px; }
+  h2 { font-size:1.05rem; margin:0 0 10px; color:var(--accent); }
+  .sv { font-weight:600; margin:0 0 6px; }
+  .en { color:var(--muted); font-style:italic; margin:0 0 12px; font-size:.95rem; }
+  .en:last-child { margin-bottom:0; }
+  .cue { font-size:.9rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); margin:14px 0 6px; }
+  .cue:first-of-type { margin-top:0; }
+  .theysay { border-left:3px solid var(--line); padding-left:10px; margin:12px 0 0; }
+  .theysay .q { font-size:.95rem; color:var(--muted); margin:0 0 4px; }
+  .warn { background:var(--warnbg); border-color:#f0d9a8; }
+  .warn h2 { color:var(--warn); }
+  ul { margin:0; padding-left:20px; }
+  li { margin:0 0 6px; }
+  body.hide-en .en { display:none; }
+  footer { color:var(--muted); font-size:.85rem; margin-top:20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Samtal till Tjänstetandläkarna</h1>
+  <p class="sub">Call script, 16 December 2026. Swedish in bold, English in grey underneath.</p>
+
+  <a class="phone" href="tel:+46854515988">Ring 08-54 51 59 88</a>
+
+  <div class="toggle">
+    <button id="both" aria-pressed="true">Svenska + English</button>
+    <button id="svonly" aria-pressed="false">Bara svenska</button>
+  </div>
+
+  <section>
+    <h2>1. Vem jag är</h2>
+    <p class="en">Who I am</p>
+    <p class="sv">Hej, jag heter Gabriela Dragos. Jag är medlem i Tjänstetandläkarna sedan den 20 september och tillsvidareanställd som tandläkare ST i käkkirurgi i Region Östergötland.</p>
+    <p class="en">Hello, my name is Gabriela Dragos. I have been a member of Tjänstetandläkarna since 20 September, and I am permanently employed as an ST dentist in oral and maxillofacial surgery in Region Östergötland.</p>
+  </section>
+
+  <section>
+    <h2>2. Läget</h2>
+    <p class="en">The situation</p>
+    <p class="sv">Min verksamhetschef har skriftligt pausat min ST och vill ha mitt besked om en handlingsplan senast måndag den 21 december. Om jag inte godkänner planen skriver han att arbetsrättsliga regler gäller.</p>
+    <p class="en">My head of department has paused my ST in writing and wants my answer on an action plan by Monday 21 December. If I don't approve the plan, he writes that labour-law rules will apply.</p>
+    <p class="sv">ST- och BT-kansliet i regionen har skriftligt begärt att tidsfristen skjuts upp, men kliniken har inte svarat.</p>
+    <p class="en">The region's ST and BT office has asked in writing for the deadline to be postponed, but the clinic has not answered.</p>
+  </section>
+
+  <section>
+    <h2>3. Varför det är ert ärende</h2>
+    <p class="en">Why it is their case</p>
+    <p class="sv">Läkarförbundets jurist bedömde i dag skriftligt att det är Tandläkarförbundet som företräder mig, eftersom jag har en tandläkartjänst. Läkarförbundet kan alltså inte hjälpa mig.</p>
+    <p class="en">Läkarförbundet's lawyer decided in writing today that Tandläkarförbundet represents me, because I hold a dentist post. So Läkarförbundet cannot help me.</p>
+  </section>
+
+  <section>
+    <h2>4. Varför ett undantag är rimligt</h2>
+    <p class="en">Why an exception is fair</p>
+    <p class="sv">Er regionala representant sa att ni inte kan hjälpa mig eftersom mitt medlemskap är för nytt. Min karenstid är slut söndag den 20 december, alltså dagen före tidsfristen.</p>
+    <p class="en">Your regional representative said you cannot help me because my membership is too new. My waiting period ends on Sunday 20 December, the day before the deadline.</p>
+    <p class="sv">Jag har varit fackligt ansluten hela tiden sedan våren 2025. Då gick jag med i Läkarförbundet, efter att min verksamhetschef rådde mig att göra det.</p>
+    <p class="en">I have been a union member the whole time since spring 2025. That was when I joined Läkarförbundet, after my head of department advised me to.</p>
+    <p class="sv">Handlingsplanen kom den 2 december och beslutet att pausa min ST kom den 14 december, båda efter att jag blev medlem hos er.</p>
+    <p class="en">The action plan came on 2 December and the decision to pause my ST came on 14 December, both after I became your member.</p>
+  </section>
+
+  <section>
+    <h2>5. Det jag ber om</h2>
+    <p class="en">The asks, in this order</p>
+    <p class="cue">Först</p>
+    <p class="sv">Jag ber Tjänstetandläkarna att företräda mig nu, med undantag för de sista dagarna av karenstiden. Jag ber att en ombudsman på förbundet tar ärendet, eftersom det nu gäller min anställning.</p>
+    <p class="en">I ask Tjänstetandläkarna to represent me now, with an exception for the last days of the waiting period. I ask that an ombudsman at the union takes the case, because it now concerns my employment.</p>
+    <p class="cue">Om de säger nej till det</p>
+    <p class="sv">Då ber jag er bekräfta skriftligt i dag eller i morgon att ni företräder mig från måndag den 21 december, vem som är min kontaktperson, och att ni skriver till HR att ni företräder mig och ber att inga beslut fattas innan ni har kunnat förhandla.</p>
+    <p class="en">Then I ask you to confirm in writing today or tomorrow that you represent me from Monday 21 December, who my contact person is, and that you write to HR that you represent me and ask that no decisions are made before you have been able to negotiate.</p>
+  </section>
+
+  <section>
+    <h2>6. Om de invänder</h2>
+    <p class="en">If they push back</p>
+
+    <div class="theysay">
+      <p class="q">"Prata med din lokala representant." <i>(Talk to your local representative.)</i></p>
+      <p class="sv">Ärendet gäller nu min anställning, så jag ber att en ombudsman på förbundet tar det.</p>
+      <p class="en">The matter now concerns my employment, so I ask that an ombudsman at the union takes it.</p>
+    </div>
+
+    <div class="theysay">
+      <p class="q">"Problemen började innan du gick med." <i>(The problems started before you joined.)</i></p>
+      <p class="sv">Handlingsplanen och beslutet att pausa min ST kom i december, efter att jag blev medlem.</p>
+      <p class="en">The action plan and the decision to pause my ST came in December, after I became a member.</p>
+    </div>
+
+    <div class="theysay">
+      <p class="q">"Ring igen efter den 20 december." <i>(Call again after 20 December.)</i></p>
+      <p class="sv">Tidsfristen är måndag den 21 december. Om jag väntar till dess måste jag lämna mitt besked utan stöd.</p>
+      <p class="en">The deadline is Monday 21 December. If I wait until then, I will have to give my answer without support.</p>
+    </div>
+
+    <div class="theysay">
+      <p class="q">Om det fortfarande är nej <i>(If it is still no)</i></p>
+      <p class="sv">Då ber jag att få ert besked skriftligt, med skälen, i dag.</p>
+      <p class="en">Then I ask for your decision in writing, with the reasons, today.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>7. Avslutning</h2>
+    <p class="en">Closing</p>
+    <p class="sv">Jag ber er bekräfta det vi har kommit överens om per mejl, och ge mig en adress dit jag kan skicka verksamhetschefens mejl, handlingsplanen, mitt anställningsavtal och Läkarförbundets besked.</p>
+    <p class="en">I ask you to confirm what we have agreed by email, and to give me an address where I can send the head of department's email, the action plan, my employment contract and Läkarförbundet's decision.</p>
+  </section>
+
+  <section class="warn">
+    <h2>Säg inte / Do not say</h2>
+    <ul>
+      <li>That there is a rule for transferring membership time from Läkarförbundet. There is none in Saco's or Tandläkarförbundet's statutes.</li>
+      <li>That the whole dispute started after she joined. She contacted Läkarförbundet in September, so it can be contradicted. Say only that the plan (2 Dec) and the pause (14 Dec) came after.</li>
+      <li>Anything about colleagues, motives or how the clinic behaves. Facts and requests only.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Skriv ner under samtalet</h2>
+    <p class="en">Write down during the call</p>
+    <ul>
+      <li>Name of the person she spoke to, and the time.</li>
+      <li>What they agreed to, word for word if possible.</li>
+      <li>The email address for documents, and who the contact person is.</li>
+      <li>When they will confirm in writing.</li>
+    </ul>
+  </section>
+
+  <footer>Ask for everything agreed to be confirmed by email. Send no documents until she has their address.</footer>
+</main>
+<script>
+  const b=document.getElementById('both'), s=document.getElementById('svonly');
+  b.onclick=()=>{document.body.classList.remove('hide-en');b.setAttribute('aria-pressed','true');s.setAttribute('aria-pressed','false');};
+  s.onclick=()=>{document.body.classList.add('hide-en');s.setAttribute('aria-pressed','true');b.setAttribute('aria-pressed','false');};
+</script>
+</body>
+</html>
