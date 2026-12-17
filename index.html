@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Samtal till Tjänstetandläkarna</title>
+<title>Samtal till förbunden</title>
 <style>
   :root { --ink:#1d1d1f; --muted:#5f6368; --line:#e3e3e6; --accent:#0b5cad; --bg:#fafaf8; --card:#ffffff; --warn:#8a4b00; --warnbg:#fff6e5; }
   * { box-sizing:border-box; }
@@ -32,22 +32,47 @@
   ul { margin:0; padding-left:20px; }
   li { margin:0 0 6px; }
   body.hide-en .en { display:none; }
+  .tabs { display:flex; gap:8px; margin:0 0 16px; position:sticky; top:0; background:var(--bg); padding:8px 0; z-index:5; }
+  .tabs button { flex:1; font:inherit; font-size:1rem; font-weight:700; padding:12px 8px; border:2px solid var(--line); background:var(--card); border-radius:12px; color:var(--ink); }
+  .tabs button[aria-selected="true"] { border-color:var(--accent); background:var(--accent); color:#fff; }
+  .panel[hidden] { display:none; }
+  .variant { display:inline-block; font-size:.8rem; font-weight:700; color:#fff; background:var(--muted); border-radius:6px; padding:1px 7px; margin-right:6px; }
+  main { max-width:1180px; }
+  .grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:18px; align-items:start; }
+  .side { position:sticky; top:76px; max-height:calc(100vh - 88px); overflow:auto; }
+  .side section { background:var(--warnbg); border-color:#f0d9a8; margin:0; }
+  .side h2 { color:var(--warn); }
+  .side .theysay:first-of-type { margin-top:6px; }
+  @media (max-width:820px) {
+    .tabs { position:static; }
+    .grid { grid-template-columns:1fr; }
+    .side { order:-1; top:0; max-height:42vh; z-index:4; box-shadow:0 6px 12px rgba(0,0,0,.12); border-radius:14px; }
+  }
   footer { color:var(--muted); font-size:.85rem; margin-top:20px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Samtal till Tjänstetandläkarna</h1>
-  <p class="sub">Call script, updated on the evening of 16 December 2026, after reading their membership terms and their bylaws (stadgar, § 3).</p>
-
-  <a class="phone" href="tel:+46854515980">Ring 08-54 51 59 80</a>
-  <a class="phone2" href="tel:+46854515988">Kansliet (office), if no answer: 08-54 51 59 88</a>
+  <h1>Samtal till förbunden</h1>
+  <p class="sub">Call scripts for Tjänstetandläkarna and Läkarförbundet, updated on the morning of 17 December 2026. Call Tjänstetandläkarna first.</p>
 
   <div class="toggle">
     <button id="both" aria-pressed="true">Svenska + English</button>
     <button id="svonly" aria-pressed="false">Bara svenska</button>
   </div>
 
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-tt" aria-selected="true" data-panel="tt">1. Tjänstetandläkarna</button>
+    <button role="tab" id="tab-lf" aria-selected="false" data-panel="lf">2. Läkarförbundet</button>
+  </div>
+
+  <div class="panel" id="tt" role="tabpanel">
+
+  <a class="phone" href="tel:+46854515980">Ring 08-54 51 59 80</a>
+  <a class="phone2" href="tel:+46854515988">Kansliet (office), if no answer: 08-54 51 59 88</a>
+
+  <div class="grid">
+  <div class="main-col">
   <section>
     <h2>1. Vem jag är</h2>
     <p class="en">Who I am</p>
@@ -67,8 +92,8 @@
   <section>
     <h2>3. Varför jag ringer er</h2>
     <p class="en">Why I am calling you</p>
-    <p class="sv">Jag vände mig först till Läkarförbundet. Deras jurist bedömde i dag skriftligt att det är Tandläkarförbundet som företräder mig, eftersom jag har en tandläkartjänst. Er regionala representant har sagt att ni inte kan hjälpa mig, eftersom mitt medlemskap är för nytt. Jag står alltså utan facklig företrädare.</p>
-    <p class="en">I turned to Läkarförbundet first. Their lawyer decided in writing today that Tandläkarförbundet represents me, because I hold a dentist post. Your regional representative has said that you cannot help me, because my membership is too new. So I have no union representative.</p>
+    <p class="sv">Jag vände mig först till Läkarförbundet. Deras jurist bedömde i går skriftligt att det är Tandläkarförbundet som företräder mig, eftersom jag har en tandläkartjänst. Er regionala representant har sagt att ni inte kan hjälpa mig, eftersom mitt medlemskap är för nytt. Jag står alltså utan facklig företrädare.</p>
+    <p class="en">I turned to Läkarförbundet first. Their lawyer decided in writing yesterday that Tandläkarförbundet represents me, because I hold a dentist post. Your regional representative has said that you cannot help me, because my membership is too new. So I have no union representative.</p>
   </section>
 
   <section>
@@ -90,9 +115,67 @@
     <p class="en">Then I ask you to confirm in writing today or tomorrow that my request for an exception has been received, and when the board will decide.</p>
   </section>
 
+
+
   <section>
-    <h2>5. Om de invänder</h2>
-    <p class="en">If they push back</p>
+    <h2>5. Avslutning</h2>
+    <p class="en">Closing</p>
+    <p class="sv">Jag ber er bekräfta det vi har kommit överens om per mejl, och ge mig en adress dit jag kan skicka verksamhetschefens mejl, handlingsplanen, mitt anställningsavtal och Läkarförbundets besked. Jag ber er också kontrollera om arbetsgivaren har kontaktat Tjänstetandläkarna om mig.</p>
+    <p class="en">I ask you to confirm what we have agreed by email, and to give me an address where I can send the head of department's email, the action plan, my employment contract and Läkarförbundet's decision. I also ask you to check whether my employer has contacted Tjänstetandläkarna about me.</p>
+  </section>
+
+
+  <section class="warn">
+    <h2>Säg inte / Do not say</h2>
+    <ul>
+      <li>That there is a rule for transferring membership time from Läkarförbundet. There is none in Saco's or Tandläkarförbundet's statutes.</li>
+      <li>That the whole dispute started after she joined. She contacted Läkarförbundet in September, so it can be contradicted. Say only that the plan (2 Dec) and the pause (14 Dec) came after.</li>
+      <li>That she "transferred" from Läkarförbundet. She is still a member there, and she joined Tjänstetandläkarna in September, long before Läkarförbundet's referral. Say only that she has been a union member without a break since spring 2025.</li>
+      <li>That she is entitled to help from 21 December. Under § 3 of their bylaws, problems from the first three months are excluded unless the board grants an exception.</li>
+      <li>"13 § MBL" or "ni är skyldiga" (you are obliged). Whether 13 § applies is unclear; 10 § is enough, put as what they can do.</li>
+      <li>Any legal argument against her own union (for example that the web terms override the bylaws). Ask for the exception; don't argue it.</li>
+      <li>Anything about colleagues, motives or how the clinic behaves. Facts and requests only.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Skriv ner under samtalet</h2>
+    <p class="en">Write down during the call</p>
+    <ul>
+      <li>Name of the person she spoke to, and the time.</li>
+      <li>What they agreed to, word for word if possible.</li>
+      <li>The email address for documents, and who the contact person is.</li>
+      <li>When they will confirm in writing.</li>
+    </ul>
+  </section>
+
+  <section class="letter">
+    <h2>Skriftlig begäran</h2>
+    <p class="en">Written request (planned for the evening of 16 December)</p>
+    <p class="note">Send through Mina sidor (minasidor.tandlakarforbundet.se) if it has a message function. If not, email kansliet@tjanstetandlakarna.se with "Medlemsärende" in the subject. Attach Michaela's reply. Do it from her work computer: in work Outlook, save Michaela's email as a PDF and upload that file, so the email never goes through a private device. If the form has no way to attach a file, paste Michaela's text under the signature instead and change "Deras svar bifogas" back to "Deras svar finns nedan" (Their answer is below).</p>
+    <p class="sv"><b>Ämne:</b> Begäran om facklig företrädare före den 21 december</p>
+    <p class="en">Subject: Request for a union representative before 21 December</p>
+    <p class="sv">Hej,</p>
+    <p class="sv">Jag är legitimerad tandläkare och läkare, och tillsvidareanställd som tandläkare ST i käkkirurgi i Region Östergötland. Jag är medlem i Läkarförbundet sedan våren 2025 och i Tjänstetandläkarna sedan den 20 september 2026.</p>
+    <p class="en">I am a licensed dentist and doctor, and permanently employed as an ST dentist in oral and maxillofacial surgery in Region Östergötland. I have been a member of Läkarförbundet since spring 2025 and of Tjänstetandläkarna since 20 September 2026.</p>
+    <p class="sv">Min verksamhetschef skrev den 14 december att min ST är pausad, och han vill ha mitt besked om en handlingsplan senast måndag den 21 december. Om jag inte godkänner planen skriver han att arbetsrättsliga regler gäller. ST- och BT-kansliet i regionen har i dag skriftligt begärt att tidsfristen skjuts upp. Kliniken har ännu inte svarat på den begäran.</p>
+    <p class="en">On 14 December my head of department wrote that my ST is paused, and he wants my answer on an action plan by Monday 21 December. If I don't approve the plan, he writes that labour-law rules will apply. The region's ST and BT office asked in writing today for the deadline to be postponed. The clinic has not yet answered that request.</p>
+    <p class="sv">Läkarförbundet meddelade mig i dag, efter att ha talat med sin jurist, att de inte kan företräda mig eftersom det gäller en tandläkartjänst, och att det är Tandläkarförbundet som företräder mig. Deras svar bifogas.</p>
+    <p class="en">Today, after speaking with its lawyer, Läkarförbundet told me that it cannot represent me because this concerns a dentist post, and that Tandläkarförbundet represents me. Their answer is attached.</p>
+    <p class="sv">Enligt § 3 i era stadgar kan styrelsen bevilja undantag om särskilda skäl föreligger. Jag ber att styrelsen beviljar mig ett undantag, och att beslutet fattas före den 21 december. Om styrelsen inte hinner sammanträda ber jag att beslutet fattas av den som har rätt att besluta på styrelsens vägnar. Jag menar att det finns särskilda skäl. Jag har varit fackligt ansluten utan avbrott sedan våren 2025, då jag gick med i Läkarförbundet efter att min verksamhetschef rådde mig att göra det. Jag betalar medlemsavgift till båda förbunden sedan september. Läkarförbundet har nu skriftligt hänvisat mig till er, eftersom jag har en tandläkartjänst. Handlingsplanen kom den 2 december och beslutet att pausa min ST den 14 december, båda efter att jag blev medlem hos er. Er lokala representant deltog i mötena om handlingsplanen den 2 och den 8 december och fanns med i kopia när verksamhetschefen skrev till mig den 14 december.</p>
+    <p class="en">Under section 3 of your bylaws, the board can grant an exception if there are special reasons. I ask the board to grant me an exception, and to decide before 21 December. If the board cannot meet in time, I ask that the decision is made by whoever has the right to decide on the board's behalf. I believe there are special reasons. I have been a union member without a break since spring 2025, when I joined Läkarförbundet after my head of department advised me to. I have paid membership fees to both unions since September. Läkarförbundet has now referred me to you in writing, because I hold a dentist post. The action plan came on 2 December and the decision to pause my ST on 14 December, both after I became your member. Your local representative took part in the meetings about the action plan on 2 and 8 December, and was copied when the head of department wrote to me on 14 December.</p>
+    <p class="sv">Jag ber Tjänstetandläkarna att företräda mig så snart undantaget är beviljat, och redan nu om råd om hur jag ska formulera mitt besked till verksamhetschefen den 21 december. Jag ber er bekräfta skriftligt att min begäran är mottagen och när styrelsen beslutar.</p>
+    <p class="en">I ask Tjänstetandläkarna to represent me as soon as the exception is granted, and already now for advice on how to word my answer to the head of department on 21 December. I ask you to confirm in writing that my request has been received and when the board will decide.</p>
+    <p class="sv">Jag ringer er i morgon förmiddag. Jag skickar gärna verksamhetschefens mejl, handlingsplanen och mitt anställningsavtal.</p>
+    <p class="en">I will call you tomorrow morning. I am happy to send the head of department's email, the action plan and my employment contract.</p>
+    <p class="sv">Med vänlig hälsning<br>Gabriela Dragos<br>[telefonnummer]</p>
+    <p class="en">Kind regards, Gabriela Dragos, [phone number]</p>
+  </section>
+  </div>
+  <aside class="side" aria-label="Om de säger">
+  <section>
+    <h2>Om de säger</h2>
+    <p class="en">If they say</p>
 
     <div class="theysay">
       <p class="q">"Enligt § 3 hjälper vi inte med problem som uppkommit under de första tre månaderna." <i>(Under section 3 we don't help with problems that arose during the first three months.)</i></p>
@@ -123,45 +206,109 @@
     </div>
 
     <div class="theysay">
+      <p class="q">"Du är ju läkare, vänd dig till Läkarförbundet." <i>(You are a doctor, turn to Läkarförbundet.)</i></p>
+      <p class="sv">Läkarförbundet har skriftligt sagt att de inte kan företräda mig, eftersom jag har en tandläkartjänst. Jag skickar gärna deras svar.</p>
+      <p class="en">Läkarförbundet has said in writing that it cannot represent me, because I hold a dentist post. I am happy to send their answer.</p>
+    </div>
+
+    <div class="theysay">
+      <p class="q">"Vi kan ge dig allmän rådgivning, men inte företräda dig." <i>(We can give you general advice, but not represent you.)</i></p>
+      <p class="sv">Då ber jag om råd i dag om mitt besked den 21 december, och att styrelsen ändå prövar min begäran om undantag.</p>
+      <p class="en">Then I ask for advice today on my answer on 21 December, and that the board still considers my request for an exception.</p>
+    </div>
+
+    <div class="theysay">
+      <p class="q">"Styrelsen tar upp det senare." <i>(The board will take it up later.)</i></p>
+      <p class="sv">Då ber jag om ett datum för beslutet, skriftligt. Tidsfristen är måndag den 21 december.</p>
+      <p class="en">Then I ask for a date for the decision, in writing. The deadline is Monday 21 December.</p>
+    </div>
+
+    <div class="theysay">
       <p class="q">Om det fortfarande är nej <i>(If it is still no)</i></p>
       <p class="sv">Då ber jag att få ert besked skriftligt, med skälen, i dag.</p>
       <p class="en">Then I ask for your decision in writing, with the reasons, today.</p>
     </div>
   </section>
+  </aside>
+  </div>
+  </div>
 
+  <div class="panel" id="lf" role="tabpanel" hidden>
+
+  <a class="phone" href="tel:+4687903510">Ring 08-790 35 10</a>
+  <p class="phone2">Läkarförbundet, medlemsrådgivning (member advice). Ask for the central office, not the local association.</p>
+
+  <div class="grid">
+  <div class="main-col">
   <section>
-    <h2>6. Avslutning</h2>
-    <p class="en">Closing</p>
-    <p class="sv">Jag ber er bekräfta det vi har kommit överens om per mejl, och ge mig en adress dit jag kan skicka verksamhetschefens mejl, handlingsplanen, mitt anställningsavtal och Läkarförbundets besked. Jag ber er också kontrollera om arbetsgivaren har kontaktat Tjänstetandläkarna om mig.</p>
-    <p class="en">I ask you to confirm what we have agreed by email, and to give me an address where I can send the head of department's email, the action plan, my employment contract and Läkarförbundet's decision. I also ask you to check whether my employer has contacted Tjänstetandläkarna about me.</p>
+    <h2>När hon ringer</h2>
+    <p class="en">When to call</p>
+    <p class="note">After the Tjänstetandläkarna call, the same day. Where the script splits, use <span class="variant">A</span> if Tjänstetandläkarna has said no in writing, and <span class="variant">B</span> if their board has not decided yet.</p>
   </section>
 
   <section>
-    <h2>7. Om Tjänstetandläkarna säger nej skriftligt: ring Läkarförbundet</h2>
-    <p class="en">Only if Tjänstetandläkarna refuses in writing. Läkarförbundet member advice: <a href="tel:+4687903510">08-790 35 10</a></p>
-    <p class="sv">Jag är medlem i Läkarförbundet sedan våren 2025. Den 16 december skrev ombudsmannen i Östergötlands läkarförening att Läkarförbundet inte kan företräda mig, eftersom det gäller en tandläkartjänst och Tandläkarförbundet redan är inkopplat.</p>
-    <p class="en">I have been a member of Läkarförbundet since spring 2025. On 16 December the ombudsman of Östergötlands läkarförening wrote that Läkarförbundet cannot represent me, because this concerns a dentist post and Tandläkarförbundet is already involved.</p>
-    <p class="sv">Tjänstetandläkarna företräder mig inte. De har skriftligt meddelat att de inte kan hjälpa mig, eftersom problemet uppkom under mina första tre månader som medlem hos dem. Jag står alltså utan facklig företrädare inför arbetsgivarens tidsfrist den 21 december.</p>
-    <p class="en">Tjänstetandläkarna is not representing me. They have told me in writing that they cannot help me, because the problem arose during my first three months as their member. So I have no union representative before my employer's deadline on 21 December.</p>
+    <h2>1. Vem jag är</h2>
+    <p class="en">Who I am</p>
+    <p class="sv">Hej, jag heter Gabriela Dragos. Jag är medlem i Läkarförbundet sedan våren 2025. Jag är legitimerad läkare och tandläkare, och tillsvidareanställd som tandläkare ST i käkkirurgi i Region Östergötland.</p>
+    <p class="en">Hello, my name is Gabriela Dragos. I have been a member of Läkarförbundet since spring 2025. I am a licensed doctor and dentist, and permanently employed as an ST dentist in oral and maxillofacial surgery in Region Östergötland.</p>
+  </section>
+
+  <section>
+    <h2>2. Läget</h2>
+    <p class="en">The situation</p>
+    <p class="sv">Min verksamhetschef har skriftligt pausat min ST och vill ha mitt besked om en handlingsplan senast måndag den 21 december. Om jag inte godkänner planen skriver han att arbetsrättsliga regler gäller.</p>
+    <p class="en">My head of department has paused my ST in writing and wants my answer on an action plan by Monday 21 December. If I don't approve the plan, he writes that labour-law rules will apply.</p>
+    <p class="sv">ST- och BT-kansliet i regionen har skriftligt begärt att tidsfristen skjuts upp, men kliniken har inte svarat.</p>
+    <p class="en">The region's ST and BT office has asked in writing for the deadline to be postponed, but the clinic has not answered.</p>
+  </section>
+
+  <section>
+    <h2>3. Varför jag ringer er</h2>
+    <p class="en">Why I am calling you</p>
+    <p class="sv">I går skrev ombudsmannen i Östergötlands läkarförening, efter att ha talat med er jurist, att Läkarförbundet inte kan företräda mig, eftersom det gäller en tandläkartjänst och Tandläkarförbundet redan är inkopplat.</p>
+    <p class="en">Yesterday the ombudsman of Östergötlands läkarförening wrote, after speaking with your lawyer, that Läkarförbundet cannot represent me, because this concerns a dentist post and Tandläkarförbundet is already involved.</p>
+    <p class="cue"><span class="variant">A</span> Om Tjänstetandläkarna har sagt nej skriftligt</p>
+    <p class="sv">Tjänstetandläkarna företräder mig inte. De har skriftligt meddelat att de inte kan hjälpa mig, eftersom problemet uppkom under mina första tre månader som medlem hos dem. Jag står alltså utan facklig företrädare inför tidsfristen den 21 december.</p>
+    <p class="en">Tjänstetandläkarna is not representing me. They have told me in writing that they cannot help me, because the problem arose during my first three months as their member. So I have no union representative before the 21 December deadline.</p>
+    <p class="cue"><span class="variant">B</span> Om Tjänstetandläkarnas styrelse inte har beslutat än</p>
+    <p class="sv">Tjänstetandläkarna kan inte hjälpa mig ännu, eftersom mitt medlemskap hos dem är för nytt. Jag har bett deras styrelse om ett undantag, men jag har inte fått något besked. Just nu har jag alltså ingen facklig företrädare inför tidsfristen den 21 december.</p>
+    <p class="en">Tjänstetandläkarna cannot help me yet, because my membership with them is too new. I have asked their board for an exception, but I have had no answer. So right now I have no union representative before the 21 December deadline.</p>
+  </section>
+
+  <section>
+    <h2>4. Det jag ber om</h2>
+    <p class="en">The asks</p>
+    <p class="cue"><span class="variant">A</span> Efter ett skriftligt nej från Tjänstetandläkarna</p>
     <p class="sv">Läkarförbundet kan förhandla för mig som medlem enligt 10 § MBL. Jag ber att en ombudsman på förbundet centralt tar mitt ärende omgående.</p>
     <p class="en">Läkarförbundet can negotiate for me as a member under section 10 of the Co-determination Act (MBL). I ask that an ombudsman at the union's central office takes my case at once.</p>
     <p class="sv">Om ni anser att det är Tjänstetandläkarna som ska företräda mig, ber jag att ni själva tar kontakt med Tjänstetandläkarna och kommer överens med dem om vilket förbund som företräder mig, och att jag får besked före den 21 december. Jag kan inte själv lösa frågan mellan två förbund.</p>
     <p class="en">If you consider that Tjänstetandläkarna should represent me, I ask that you contact Tjänstetandläkarna yourselves and agree with them which union represents me, and that I hear the outcome before 21 December. I cannot settle the question between two unions myself.</p>
-    <p class="sv">Oavsett hur ni beslutar ber jag om råd om mitt besked till verksamhetschefen den 21 december.</p>
-    <p class="en">Whatever you decide, I ask for advice on my answer to the head of department on 21 December.</p>
-    <p class="sv">Om ni inte kan ta ärendet ber jag att få ert besked skriftligt, med skälen, i dag.</p>
-    <p class="en">If you cannot take the case, I ask for your decision in writing, with the reasons, today.</p>
+    <p class="cue"><span class="variant">B</span> Medan Tjänstetandläkarnas styrelse inte har beslutat</p>
+    <p class="sv">Jag ber att Läkarförbundet stöttar mig tills Tjänstetandläkarnas styrelse har beslutat, och att ni tar kontakt med Tjänstetandläkarna så att jag inte står utan stöd under tiden.</p>
+    <p class="en">I ask Läkarförbundet to support me until Tjänstetandläkarna's board has decided, and to contact Tjänstetandläkarna so that I am not left without support in the meantime.</p>
+    <p class="cue">I båda fallen</p>
+    <p class="en">In both cases</p>
+    <p class="sv">Oavsett hur ni beslutar ber jag om råd i dag om mitt besked till verksamhetschefen den 21 december. Jag skickar gärna mitt utkast.</p>
+    <p class="en">Whatever you decide, I ask for advice today on my answer to the head of department on 21 December. I am happy to send my draft.</p>
+  </section>
+
+
+
+  <section>
+    <h2>5. Avslutning</h2>
+    <p class="en">Closing</p>
+    <p class="sv">Jag ber er bekräfta det vi har kommit överens om per mejl, och ge mig namnet på den som har mitt ärende och en adress dit jag kan skicka mitt utkast och handlingarna.</p>
+    <p class="en">I ask you to confirm what we have agreed by email, and to give me the name of the person handling my case and an address where I can send my draft and the documents.</p>
   </section>
 
   <section class="warn">
     <h2>Säg inte / Do not say</h2>
     <ul>
-      <li>That there is a rule for transferring membership time from Läkarförbundet. There is none in Saco's or Tandläkarförbundet's statutes.</li>
-      <li>That the whole dispute started after she joined. She contacted Läkarförbundet in September, so it can be contradicted. Say only that the plan (2 Dec) and the pause (14 Dec) came after.</li>
-      <li>That she "transferred" from Läkarförbundet. She is still a member there, and she joined Tjänstetandläkarna in September, long before Läkarförbundet's referral. Say only that she has been a union member without a break since spring 2025.</li>
-      <li>That she is entitled to help from 21 December. Under § 3 of their bylaws, problems from the first three months are excluded unless the board grants an exception.</li>
-      <li>"13 § MBL" or "ni är skyldiga" (you are obliged). Whether 13 § applies is unclear; 10 § is enough, put as what they can do.</li>
-      <li>Any legal argument against her own union (for example that the web terms override the bylaws). Ask for the exception; don't argue it.</li>
+      <li>That this is a doctors' matter (the year of BT, the plan's reference to medical ethics). Her own case is that her post is a dental post; arguing the opposite here undercuts it.</li>
+      <li>That Tjänstetandläkarna represents her, unless they have confirmed it in writing.</li>
+      <li>Anything critical about Michaela or the local association.</li>
+      <li>"Ni är skyldiga" (you are obliged) or "13 § MBL". Section 10 is put only as what they can do.</li>
+      <li>That there is a rule for transferring membership time between Saco unions. There is none.</li>
       <li>Anything about colleagues, motives or how the clinic behaves. Facts and requests only.</li>
     </ul>
   </section>
@@ -173,32 +320,66 @@
       <li>Name of the person she spoke to, and the time.</li>
       <li>What they agreed to, word for word if possible.</li>
       <li>The email address for documents, and who the contact person is.</li>
-      <li>When they will confirm in writing.</li>
+      <li>If they say no: their reason, in their words, and whether they will put it in writing.</li>
     </ul>
   </section>
+  </div>
+  <aside class="side" aria-label="Om de säger">
+  <section>
+    <h2>Om de säger</h2>
+    <p class="en">If they say</p>
 
-  <section class="letter">
-    <h2>Skriftlig begäran i kväll</h2>
-    <p class="en">Written request for tonight</p>
-    <p class="note">Send through Mina sidor (minasidor.tandlakarforbundet.se) if it has a message function. If not, email kansliet@tjanstetandlakarna.se with "Medlemsärende" in the subject. Attach Michaela's reply. Do it from her work computer: in work Outlook, save Michaela's email as a PDF and upload that file, so the email never goes through a private device. If the form has no way to attach a file, paste Michaela's text under the signature instead and change "Deras svar bifogas" back to "Deras svar finns nedan" (Their answer is below).</p>
-    <p class="sv"><b>Ämne:</b> Begäran om facklig företrädare före den 21 december</p>
-    <p class="en">Subject: Request for a union representative before 21 December</p>
-    <p class="sv">Hej,</p>
-    <p class="sv">Jag är legitimerad tandläkare och läkare, och tillsvidareanställd som tandläkare ST i käkkirurgi i Region Östergötland. Jag är medlem i Läkarförbundet sedan våren 2025 och i Tjänstetandläkarna sedan den 20 september 2026.</p>
-    <p class="en">I am a licensed dentist and doctor, and permanently employed as an ST dentist in oral and maxillofacial surgery in Region Östergötland. I have been a member of Läkarförbundet since spring 2025 and of Tjänstetandläkarna since 20 September 2026.</p>
-    <p class="sv">Min verksamhetschef skrev den 14 december att min ST är pausad, och han vill ha mitt besked om en handlingsplan senast måndag den 21 december. Om jag inte godkänner planen skriver han att arbetsrättsliga regler gäller. ST- och BT-kansliet i regionen har i dag skriftligt begärt att tidsfristen skjuts upp. Kliniken har ännu inte svarat på den begäran.</p>
-    <p class="en">On 14 December my head of department wrote that my ST is paused, and he wants my answer on an action plan by Monday 21 December. If I don't approve the plan, he writes that labour-law rules will apply. The region's ST and BT office asked in writing today for the deadline to be postponed. The clinic has not yet answered that request.</p>
-    <p class="sv">Läkarförbundet meddelade mig i dag, efter att ha talat med sin jurist, att de inte kan företräda mig eftersom det gäller en tandläkartjänst, och att det är Tandläkarförbundet som företräder mig. Deras svar bifogas.</p>
-    <p class="en">Today, after speaking with its lawyer, Läkarförbundet told me that it cannot represent me because this concerns a dentist post, and that Tandläkarförbundet represents me. Their answer is attached.</p>
-    <p class="sv">Enligt § 3 i era stadgar kan styrelsen bevilja undantag om särskilda skäl föreligger. Jag ber att styrelsen beviljar mig ett undantag, och att beslutet fattas före den 21 december. Om styrelsen inte hinner sammanträda ber jag att beslutet fattas av den som har rätt att besluta på styrelsens vägnar. Jag menar att det finns särskilda skäl. Jag har varit fackligt ansluten utan avbrott sedan våren 2025, då jag gick med i Läkarförbundet efter att min verksamhetschef rådde mig att göra det. Jag betalar medlemsavgift till båda förbunden sedan september. Läkarförbundet har nu skriftligt hänvisat mig till er, eftersom jag har en tandläkartjänst. Handlingsplanen kom den 2 december och beslutet att pausa min ST den 14 december, båda efter att jag blev medlem hos er. Er lokala representant deltog i mötena om handlingsplanen den 2 och den 8 december och fanns med i kopia när verksamhetschefen skrev till mig den 14 december.</p>
-    <p class="en">Under section 3 of your bylaws, the board can grant an exception if there are special reasons. I ask the board to grant me an exception, and to decide before 21 December. If the board cannot meet in time, I ask that the decision is made by whoever has the right to decide on the board's behalf. I believe there are special reasons. I have been a union member without a break since spring 2025, when I joined Läkarförbundet after my head of department advised me to. I have paid membership fees to both unions since September. Läkarförbundet has now referred me to you in writing, because I hold a dentist post. The action plan came on 2 December and the decision to pause my ST on 14 December, both after I became your member. Your local representative took part in the meetings about the action plan on 2 and 8 December, and was copied when the head of department wrote to me on 14 December.</p>
-    <p class="sv">Jag ber Tjänstetandläkarna att företräda mig så snart undantaget är beviljat, och redan nu om råd om hur jag ska formulera mitt besked till verksamhetschefen den 21 december. Jag ber er bekräfta skriftligt att min begäran är mottagen och när styrelsen beslutar.</p>
-    <p class="en">I ask Tjänstetandläkarna to represent me as soon as the exception is granted, and already now for advice on how to word my answer to the head of department on 21 December. I ask you to confirm in writing that my request has been received and when the board will decide.</p>
-    <p class="sv">Jag ringer er i morgon förmiddag. Jag skickar gärna verksamhetschefens mejl, handlingsplanen och mitt anställningsavtal.</p>
-    <p class="en">I will call you tomorrow morning. I am happy to send the head of department's email, the action plan and my employment contract.</p>
-    <p class="sv">Med vänlig hälsning<br>Gabriela Dragos<br>[telefonnummer]</p>
-    <p class="en">Kind regards, Gabriela Dragos, [phone number]</p>
+    <div class="theysay">
+      <p class="q">"Det är en tandläkartjänst, så det är Tandläkarförbundets område." <i>(It is a dentist post, so it is Tandläkarförbundet's area.)</i></p>
+      <p class="sv">Jag har vänt mig till Tjänstetandläkarna, och de kan inte hjälpa mig före den 21 december. Jag har varit er medlem utan avbrott sedan våren 2025, och jag behöver stöd nu.</p>
+      <p class="en">I have turned to Tjänstetandläkarna, and they cannot help me before 21 December. I have been your member without a break since spring 2025, and I need support now.</p>
+    </div>
+
+    <div class="theysay">
+      <p class="q">"Lokalföreningen har redan gett dig besked." <i>(The local association has already given you an answer.)</i></p>
+      <p class="sv">Därför ringer jag förbundet centralt. Beskedet byggde delvis på att Tandläkarförbundet redan var inkopplat, men Tjänstetandläkarna har inte tagit mitt ärende.</p>
+      <p class="en">That is why I am calling the union's central office. The answer was partly based on Tandläkarförbundet already being involved, but Tjänstetandläkarna has not taken my case.</p>
+    </div>
+
+    <div class="theysay">
+      <p class="q">"Vänd dig till Tjänstetandläkarna." <i>(Turn to Tjänstetandläkarna.)</i></p>
+      <p class="sv">Det har jag gjort. Jag ber att ni själva kontaktar dem och kommer överens om vilket förbund som företräder mig.</p>
+      <p class="en">I have done that. I ask that you contact them yourselves and agree which union represents me.</p>
+    </div>
+
+    <div class="theysay">
+      <p class="q">"Vi kan bara ge allmän rådgivning." <i>(We can only give general advice.)</i></p>
+      <p class="sv">Då ber jag om råd i dag om mitt besked den 21 december. Jag skickar mitt utkast till er i dag.</p>
+      <p class="en">Then I ask for advice today on my answer on 21 December. I will send you my draft today.</p>
+    </div>
+
+    <div class="theysay">
+      <p class="q">"Vårt kollektivavtal gäller inte din tjänst." <i>(Our collective agreement does not cover your post.)</i></p>
+      <p class="sv">Jag ber om stöd som medlem. Enligt 10 § MBL kan förbundet begära förhandling i en fråga som rör en medlem.</p>
+      <p class="en">I am asking for support as a member. Under section 10 of MBL, the union can request negotiation on a matter that concerns a member.</p>
+    </div>
+
+    <div class="theysay">
+      <p class="q">"Ring igen när Tjänstetandläkarna har bestämt sig." <i>(Call again when Tjänstetandläkarna has decided.)</i></p>
+      <p class="sv">Tidsfristen är måndag den 21 december. Om jag väntar måste jag lämna mitt besked utan stöd.</p>
+      <p class="en">The deadline is Monday 21 December. If I wait, I will have to give my answer without support.</p>
+    </div>
+
+    <div class="theysay">
+      <p class="q">"Du får anlita en egen advokat." <i>(You will have to hire your own lawyer.)</i></p>
+      <p class="sv">Jag ber om er hjälp som medlem. Om ni säger nej ber jag om ert besked skriftligt, med skälen.</p>
+      <p class="en">I am asking for your help as a member. If you say no, I ask for your decision in writing, with the reasons.</p>
+    </div>
+
+    <div class="theysay">
+      <p class="q">Om det fortfarande är nej <i>(If it is still no)</i></p>
+      <p class="sv">Då ber jag att få ert besked skriftligt, med skälen, i dag.</p>
+      <p class="en">Then I ask for your decision in writing, with the reasons, today.</p>
+    </div>
   </section>
+  </aside>
+  </div>
+  </div>
 
   <footer>Ask for everything agreed to be confirmed by email. Send no documents until she has their address.</footer>
 </main>
@@ -206,6 +387,14 @@
   const b=document.getElementById('both'), s=document.getElementById('svonly');
   b.onclick=()=>{document.body.classList.remove('hide-en');b.setAttribute('aria-pressed','true');s.setAttribute('aria-pressed','false');};
   s.onclick=()=>{document.body.classList.add('hide-en');s.setAttribute('aria-pressed','true');b.setAttribute('aria-pressed','false');};
+  const tabs=[...document.querySelectorAll('.tabs button')];
+  function show(id){
+    tabs.forEach(t=>t.setAttribute('aria-selected', t.dataset.panel===id ? 'true':'false'));
+    document.querySelectorAll('.panel').forEach(p=>p.hidden = p.id!==id);
+    try{history.replaceState(null,'','#'+id);}catch(e){}
+  }
+  tabs.forEach(t=>t.onclick=()=>{show(t.dataset.panel);window.scrollTo(0,0);});
+  show(location.hash==='#lf' ? 'lf' : 'tt');
 </script>
 </body>
 </html>
